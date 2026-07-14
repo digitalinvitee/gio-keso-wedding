@@ -20,24 +20,29 @@
 }
 
 :root {
-  --paper: #f7f1e9;
-  --paper-light: #fffaf5;
+  /* PAPER / LIGHT */
+  --paper: #f3ead7;
+  --paper-light: #fff8e8;
 
-  --ink: #42473f;
-  --ink-soft: #747970;
-  --ink-faint: #9a9d96;
+  /* TEXT — DARK BROWN FOR GREEN BACKGROUND */
+  --ink: #2f241b;
+  --ink-soft: #594536;
+  --ink-faint: #7b6553;
 
-  --sage: #8f9a87;
-  --sage-deep: #5c6657;
-  --sage-pale: #d7ddd2;
+  /* MAIN BROWN */
+  --sage: #806548;
+  --sage-deep: #3f3024;
+  --sage-pale: #d8c3a2;
 
-  --rose: #c9aaa7;
-  --rose-pale: #eadbd8;
+  /* TERRACOTTA / HEART COLOR */
+  --rose: #b9523d;
+  --rose-pale: #e8b7a8;
 
-  --line: rgba(83, 94, 77, 0.17);
-  --line-strong: rgba(83, 94, 77, 0.3);
+  /* LINES */
+  --line: rgba(63, 48, 36, 0.28);
+  --line-strong: rgba(63, 48, 36, 0.52);
 
-  --white: #fffdf9;
+  --white: #fffaf0;
 
   --content: 760px;
   --section-y: clamp(88px, 11vw, 145px);
@@ -123,15 +128,28 @@ img {
   isolation: isolate;
 
   background-color: var(--paper);
-  background-image:
-    linear-gradient(
-      rgba(255, 255, 255, .015),
-      rgba(255, 255, 255, .015)
-    ),
-    url("background.jpg");
   background-repeat: no-repeat;
   background-position: center;
   background-size: 100% 100%;
+}
+
+.wedding-section {
+  background-image:
+    linear-gradient(rgba(255,255,255,.015), rgba(255,255,255,.015)),
+    url("2.jpg");
+}
+
+.home-section {
+  background-image:
+    linear-gradient(rgba(255,255,255,.015), rgba(255,255,255,.015)),
+    url("1.jpg");
+}
+
+.rsvp-section,
+.wedding-section:last-child {
+  background-image:
+    linear-gradient(rgba(255,255,255,.015), rgba(255,255,255,.015)),
+    url("3.jpg");
 }
 
 .wedding-section > * {
@@ -298,6 +316,7 @@ img {
     var(--ease)
     .12s
     forwards;
+     transform: translateX(-200px);
 }
 
 @keyframes coupleSlideIn {
@@ -1183,25 +1202,475 @@ p.dresscode-note {
     transform: scale(1.1);
   }
 }
+
 /* =========================================================
-   FINAL MOBILE FIX
-   CENTERED + SLIGHTLY SMALLER
+   MOBILE — SAME STRUCTURE AS DESKTOP
 ========================================================= */
 
 @media (max-width: 640px) {
+  :root { --section-y: 54px; --section-x: 22px; }
 
   .wedding-section {
     min-height: 100svh;
-
-    display: flex;
+    padding: var(--section-y) var(--section-x);
     align-items: center;
-    justify-content: center;
+    background-position: center;
+    background-size: 100% 100%;
+  }
 
-    padding:
-      44px
-      24px;
+  .section-inner, .home-inner, .invitation-inner, .countdown-inner,
+  .ceremony-inner, .rsvp-inner {
+    width: 100%; max-width: 340px; margin-inline: auto;
+  }
 
-    text-align: center;
+  .section-title { max-width: 320px; padding-bottom: 13px; font-size: clamp(24px,7vw,31px); line-height: 1.2; }
+  .section-description { max-width: 300px; margin-top: 17px; font-size: 12px; line-height: 1.7; }
+  .eyebrow { margin-bottom: 10px; font-size: 7px; }
+
+  .home-section { padding: 18px 20px; }
+  .home-inner { min-height: calc(100svh - 36px); }
+  .hero-kicker { margin-bottom: 8px; font-size: 7px; }
+  .couple-image-wrap { width: min(72vw,300px); margin: 0 auto -2px; }
+  .couple-image { max-height: 39svh; }
+  .couple-names { width: max-content; max-width: 100%; gap: 4px 8px; margin-top: 18px; font-size: clamp(30px,9vw,42px); }
+  .names-and { font-size: .4em; }
+  .hero-date { margin-top: 11px; font-size: 9px; }
+  .scroll-cue { gap: 8px; margin-top: 17px; font-size: 7px; }
+  .scroll-line { height: 27px; }
+
+  .invitation-copy { max-width: 300px; margin-top: 23px; }
+  .invitation-copy::before { margin-bottom: 4px; font-size: 38px; }
+  .invitation-copy p { margin-bottom: 12px; font-size: 12px; line-height: 1.72; }
+  .signature { margin-top: 20px; font-size: clamp(31px,9vw,40px); }
+
+  .countdown-grid { width: 100%; max-width: 320px; margin-top: 28px; }
+  .countdown-item { padding: 18px 3px; }
+  .countdown-number { font-size: clamp(25px,8vw,34px); }
+  .countdown-label { margin-top: 7px; font-size: 6px; }
+  .countdown-date, .countdown-status { margin-top: 20px; font-size: 8px; }
+
+  .ceremony-inner { transform: translateY(24px); }
+  .location-card { max-width: 320px; margin-top: 30px; }
+  .location-card::before { margin-bottom: 13px; font-size: 19px; }
+  .location-time { margin-bottom: 11px; font-size: 10px; }
+  .location-content h3 { width: 100%; max-width: none; font-size: clamp(19px,5.3vw,24px); line-height: 1.18; white-space: nowrap; }
+  .location-content p { max-width: 285px; margin-top: 11px; font-size: 11px; line-height: 1.65; }
+  .location-card .primary-button { margin-top: 20px; padding-bottom: 5px; }
+  .location-note { max-width: 275px; margin-top: 19px; padding-top: 16px; font-size: 10px; line-height: 1.65; }
+
+  .primary-button { min-height: 40px; margin-top: 20px; padding: 0 21px; font-size: 8px; }
+
+  .timeline { max-width: 315px; margin-top: 30px; }
+  .timeline::before { top: 9px; bottom: 9px; left: 64px; }
+  .timeline-item { grid-template-columns: 46px 14px 1fr; gap: 10px; text-align: left; }
+  .timeline-item + .timeline-item { margin-top: 24px; }
+  .timeline-item time { font-size: 10px; line-height: 1.4; }
+  .timeline-marker { width: 8px; height: 8px; margin-top: 3px; }
+  .timeline-content h3 { font-size: 14px; line-height: 1.35; }
+  .timeline-content p { margin-top: 5px; font-size: 10px; line-height: 1.55; }
+
+  .palette { max-width: 300px; gap: 7px; margin-top: 28px; }
+  .palette span { width: clamp(36px,10vw,44px); border-width: 4px; }
+  .dresscode-note, p.dresscode-note { max-width: 300px; margin-top: 24px; padding: 14px 0; font-size: 10px; line-height: 1.65; }
+
+  .recommendations-list { max-width: 315px; margin-top: 29px; }
+  .recommendation-item { grid-template-columns: 32px 1fr; gap: 12px; padding: 16px 0; text-align: left; }
+  .recommendation-index { font-size: 9px; }
+  .recommendation-item h3 { font-size: 14px; line-height: 1.35; }
+  .recommendation-item p { margin-top: 5px; font-size: 10px; line-height: 1.6; }
+
+  .rsvp-form { max-width: 315px; margin-top: 28px; text-align: left; }
+  .form-group label, .attendance-fieldset legend { margin-bottom: 7px; font-size: 8px; }
+  .form-group input { height: 43px; font-size: 12px; }
+  .attendance-fieldset { gap: 14px; margin-top: 24px; }
+  .radio-option { min-height: 38px; gap: 8px; padding-bottom: 8px; }
+  .radio-control { width: 14px; height: 14px; }
+  .radio-option > span:last-child { font-size: 9px; }
+  .submit-button { width: auto; min-width: 150px; min-height: 39px; margin: 24px auto 0; padding-inline: 20px; font-size: 8px; }
+  .form-status { margin-top: 12px; font-size: 10px; }
+  .footer-signature { margin-top: 30px; }
+  .footer-signature span, .footer-signature time { font-size: 8px; }
+  .footer-signature strong { margin-top: 8px; font-size: clamp(30px,9vw,40px); }
+  .footer-signature time { margin-top: 9px; }
+}
+
+@media (max-width: 390px) {
+  :root { --section-y: 48px; --section-x: 19px; }
+  .section-inner, .home-inner, .invitation-inner, .countdown-inner, .ceremony-inner, .rsvp-inner { max-width: 310px; }
+  .couple-image-wrap { width: min(68vw,265px); }
+  .couple-image { max-height: 35svh; }
+  .couple-names { font-size: clamp(28px,8.6vw,36px); }
+  .location-content h3 { font-size: clamp(17px,4.9vw,20px); }
+  .timeline { max-width: 290px; }
+  .timeline::before { left: 60px; }
+  .timeline-item { grid-template-columns: 43px 14px 1fr; gap: 9px; }
+}
+
+@media (max-width: 350px) {
+  :root { --section-y: 43px; --section-x: 16px; }
+  .couple-image-wrap { width: min(64vw,225px); }
+  .couple-image { max-height: 31svh; }
+  .couple-names { font-size: 25px; }
+  .location-content h3 { font-size: 16px; }
+}
+
+/* =========================================================
+   FINAL PREMIUM REFINEMENT
+   Colors are intentionally unchanged.
+========================================================= */
+
+/* Slightly larger and sharper typography */
+
+body {
+  font-weight: 500;
+}
+
+.section-title,
+.location-content h3,
+.timeline-content h3,
+.recommendation-item h3 {
+  font-weight: 600;
+}
+
+.section-description,
+.invitation-copy p,
+.location-content p,
+.timeline-content p,
+.recommendation-item p,
+.dresscode-note,
+.location-note {
+  font-weight: 500;
+}
+
+/* Every section heading stays on one line */
+
+.section-title {
+  max-width: none;
+  white-space: nowrap;
+  font-size: clamp(34px, 4.8vw, 54px);
+  letter-spacing: -.02em;
+}
+
+.section-description {
+  font-size: clamp(17px, 1.9vw, 20px);
+}
+
+/* HOME — larger distance between image and names */
+
+.couple-image-wrap {
+  margin-bottom: 0;
+}
+
+.couple-names {
+  margin-top: clamp(34px, 4vw, 58px);
+  font-size: clamp(54px, 8.8vw, 92px);
+}
+
+/* Invitation signature under the invitation is intentionally smaller */
+
+.invitation-copy p {
+  font-size: clamp(17px, 2vw, 20px);
+}
+
+.signature {
+  margin-top: 28px;
+  font-size: clamp(30px, 4.5vw, 44px);
+}
+
+/* COUNTDOWN — elegant high-contrast numeral font */
+
+.countdown-grid {
+  max-width: 850px;
+  overflow: hidden;
+}
+
+.countdown-item {
+  isolation: isolate;
+}
+
+.countdown-number {
+  font-family:
+    "Bodoni 72",
+    Didot,
+    "Bodoni MT",
+    "Times New Roman",
+    serif;
+
+  font-size: clamp(46px, 6.8vw, 72px);
+  font-weight: 500;
+  line-height: .92;
+  letter-spacing: -.055em;
+
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, .18),
+    0 8px 20px rgba(47, 36, 27, .08);
+
+  animation: countdownNumberFloat 4.8s ease-in-out infinite;
+}
+
+.countdown-item:nth-child(2) .countdown-number {
+  animation-delay: .18s;
+}
+
+.countdown-item:nth-child(3) .countdown-number {
+  animation-delay: .36s;
+}
+
+.countdown-item:nth-child(4) .countdown-number {
+  animation-delay: .54s;
+}
+
+.countdown-label {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+@keyframes countdownNumberFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+/* LOCATION */
+
+.location-content h3 {
+  white-space: nowrap;
+}
+
+/* PROGRAM — premium vertical procession */
+
+.timeline {
+  max-width: 720px;
+  margin-top: 56px;
+}
+
+.timeline::before {
+  left: 105px;
+  width: 2px;
+
+  background:
+    linear-gradient(
+      180deg,
+      transparent,
+      var(--rose-pale) 8%,
+      var(--rose) 32%,
+      var(--sage-pale) 54%,
+      var(--rose) 78%,
+      var(--rose-pale) 92%,
+      transparent
+    );
+
+  box-shadow: 0 0 18px rgba(185, 82, 61, .14);
+}
+
+.timeline-item {
+  grid-template-columns: 80px 22px 1fr;
+  gap: 22px;
+
+  opacity: 0;
+  transform: translateY(28px);
+
+  animation: timelineArrival .8s var(--ease) forwards;
+}
+
+.timeline-item:nth-child(1) {
+  animation-delay: .05s;
+}
+
+.timeline-item:nth-child(2) {
+  animation-delay: .16s;
+}
+
+.timeline-item:nth-child(3) {
+  animation-delay: .27s;
+}
+
+.timeline-item:nth-child(4) {
+  animation-delay: .38s;
+}
+
+.timeline-item:nth-child(5) {
+  animation-delay: .49s;
+}
+
+.timeline-item:nth-child(6) {
+  animation-delay: .60s;
+}
+
+.timeline-item + .timeline-item {
+  margin-top: 44px;
+}
+
+.timeline-item time {
+  padding-top: 1px;
+
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.timeline-marker {
+  width: 13px;
+  height: 13px;
+  margin-top: 4px;
+
+  border: 3px solid var(--paper-light);
+  background: var(--rose);
+
+  box-shadow:
+    0 0 0 1px var(--rose-pale),
+    0 0 0 7px rgba(185, 82, 61, .06),
+    0 0 18px rgba(185, 82, 61, .22);
+
+  animation: markerPulse 2.8s ease-in-out infinite;
+}
+
+.timeline-content {
+  position: relative;
+  padding-bottom: 2px;
+}
+
+.timeline-content h3 {
+  font-size: 23px;
+  letter-spacing: -.015em;
+}
+
+.timeline-content p {
+  max-width: 480px;
+  font-size: 16px;
+}
+
+@keyframes timelineArrival {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes markerPulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px var(--rose-pale),
+      0 0 0 7px rgba(185, 82, 61, .04),
+      0 0 12px rgba(185, 82, 61, .14);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 1px var(--rose-pale),
+      0 0 0 10px rgba(185, 82, 61, .09),
+      0 0 24px rgba(185, 82, 61, .24);
+  }
+}
+
+/* Refined reveal animation */
+
+.reveal {
+  transform: translateY(38px) scale(.985);
+
+  transition:
+    opacity 1s var(--ease),
+    transform 1s var(--ease);
+}
+
+.reveal.is-visible {
+  transform: translateY(0) scale(1);
+}
+
+/* Dress-code circles gently enter */
+
+.palette span {
+  opacity: 0;
+  transform: translateY(14px) scale(.9);
+  animation: paletteReveal .65s var(--ease) forwards;
+}
+
+.palette span:nth-child(1) { animation-delay: .05s; }
+.palette span:nth-child(2) { animation-delay: .12s; }
+.palette span:nth-child(3) { animation-delay: .19s; }
+.palette span:nth-child(4) { animation-delay: .26s; }
+.palette span:nth-child(5) { animation-delay: .33s; }
+.palette span:nth-child(6) { animation-delay: .40s; }
+
+@keyframes paletteReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* MUSIC — only the note remains, no hover movement or label */
+
+.music-toggle {
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+
+  padding: 0;
+
+  border: 1px solid var(--line);
+  border-radius: 50%;
+
+  background: rgba(247, 241, 233, .88);
+  color: var(--sage-deep);
+
+  transition: none;
+  transform: none;
+}
+
+.music-toggle:hover,
+.music-toggle:active,
+.music-toggle:focus {
+  background: rgba(247, 241, 233, .88);
+  color: var(--sage-deep);
+  transform: none;
+}
+
+.music-text {
+  display: none;
+}
+
+.music-icon {
+  display: grid;
+  place-items: center;
+
+  width: 100%;
+  height: 100%;
+
+  font-size: 19px;
+  line-height: 1;
+}
+
+.music-toggle.is-playing .music-icon {
+  animation: noteBreath 1.8s ease-in-out infinite;
+}
+
+@keyframes noteBreath {
+  0%,
+  100% {
+    opacity: .72;
+    transform: scale(.96);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+/* =========================================================
+   MOBILE — SAME VISUAL LANGUAGE AND STRUCTURE AS DESKTOP
+========================================================= */
+
+@media (max-width: 640px) {
+  :root {
+    --section-y: 64px;
+    --section-x: 20px;
   }
 
   .section-inner,
@@ -1210,566 +1679,445 @@ p.dresscode-note {
   .countdown-inner,
   .ceremony-inner,
   .rsvp-inner {
-    width: 100%;
-    max-width: 320px;
-
-    margin-inline: auto;
-
-    text-align: center;
+    max-width: 390px;
   }
 
-  /* GENERAL TEXT */
-
   .section-title {
-    max-width: 100%;
-
-    font-size: clamp(20px, 5.8vw, 27px);
-    line-height: 1.2;
-
-    white-space: normal;
-    text-align: center;
+    max-width: none;
+    white-space: nowrap;
+    font-size: clamp(25px, 7.3vw, 34px);
   }
 
   .section-description {
-    max-width: 285px;
-
-    margin:
-      14px
-      auto
-      0;
-
-    font-size: 12px;
-    line-height: 1.65;
-
-    text-align: center;
+    max-width: 345px;
+    font-size: 14px;
+    line-height: 1.72;
   }
 
   .eyebrow {
-    margin-bottom: 9px;
-
-    font-size: 7px;
-    text-align: center;
-  }
-
-  /* HOME */
-
-  .home-section {
-    padding:
-      16px
-      20px;
-  }
-
-  .home-inner {
-    min-height: calc(100svh - 32px);
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .hero-kicker {
-    margin-bottom: 7px;
-
-    font-size: 7px;
-    text-align: center;
+    font-size: 8px;
   }
 
   .couple-image-wrap {
-    width: min(68vw, 290px);
-
-    margin:
-      0
-      auto;
+    width: min(78vw, 340px);
   }
 
   .couple-image {
-    width: 100%;
-    max-height: 36svh;
-
-    object-fit: contain;
-    object-position: center;
+    max-height: 44svh;
   }
 
   .couple-names {
-    display: flex;
-    flex-wrap: nowrap;
-
-    align-items: center;
-    justify-content: center;
-
-    width: 100%;
-    max-width: 310px;
-
-    gap: 4px 8px;
-    margin:
-      24px
-      auto
-      0;
-
-    white-space: nowrap;
-    text-align: center;
-
-    font-size: clamp(28px, 8.8vw, 40px);
-    line-height: 1;
-  }
-
-  .names-and {
-    font-size: 0.4em;
+    margin-top: 36px;
+    font-size: clamp(34px, 10vw, 48px);
   }
 
   .hero-date {
-    margin:
-      10px
-      auto
-      0;
-
-    font-size: 9px;
-    text-align: center;
+    font-size: 10px;
   }
-
-  .scroll-cue {
-    margin:
-      15px
-      auto
-      0;
-  }
-
-  /* INVITATION */
 
   .invitation-copy {
-    max-width: 285px;
-
-    margin:
-      20px
-      auto
-      0;
-
-    text-align: center;
-  }
-
-  .invitation-copy::before {
-    font-size: 36px;
+    max-width: 345px;
   }
 
   .invitation-copy p {
-    margin-bottom: 11px;
-
-    font-size: 12px;
-    line-height: 1.65;
-
-    text-align: center;
+    font-size: 14px;
+    line-height: 1.78;
   }
 
   .signature {
-    margin-top: 18px;
-
-    font-size: clamp(28px, 8vw, 37px);
-    text-align: center;
+    margin-top: 20px;
+    font-size: clamp(27px, 7.8vw, 34px);
   }
 
-  /* COUNTDOWN */
-
   .countdown-grid {
-    width: 100%;
-    max-width: 300px;
-
-    margin:
-      25px
-      auto
-      0;
+    max-width: 365px;
+    margin-top: 34px;
   }
 
   .countdown-item {
-    padding:
-      15px
-      1px;
+    padding: 22px 3px;
   }
 
   .countdown-number {
-    font-size: clamp(22px, 7vw, 30px);
+    font-size: clamp(32px, 10vw, 43px);
   }
 
   .countdown-label {
-    margin-top: 6px;
-
-    font-size: 6px;
+    font-size: 7px;
   }
 
   .countdown-date,
   .countdown-status {
-    margin-top: 18px;
-
-    font-size: 8px;
-    text-align: center;
+    font-size: 9px;
   }
 
-  /* LOCATION */
+  .ceremony-inner {
+    transform: translateY(24px);
+  }
 
   .location-card {
-    max-width: 290px;
-
-    margin:
-      24px
-      auto
-      0;
-
-    text-align: center;
-  }
-
-  .location-card::before {
-    margin-bottom: 11px;
-
-    font-size: 18px;
-  }
-
-  .location-time {
-    margin-bottom: 10px;
-
-    font-size: 10px;
+    max-width: 360px;
   }
 
   .location-content h3 {
-    max-width: 270px;
-
-    margin-inline: auto;
-
-    font-size: clamp(21px, 6vw, 28px);
-    text-align: center;
+    max-width: none;
+    white-space: nowrap;
+    font-size: clamp(20px, 5.8vw, 27px);
   }
 
   .location-content p {
-    max-width: 260px;
-
-    margin:
-      10px
-      auto
-      0;
-
-    font-size: 11px;
-    line-height: 1.6;
-
-    text-align: center;
+    max-width: 330px;
+    font-size: 13px;
   }
 
   .location-note {
-    max-width: 260px;
-
-    margin:
-      16px
-      auto
-      0;
-
-    font-size: 10px;
-    text-align: center;
+    max-width: 320px;
+    font-size: 11px;
   }
-
-  /* BUTTONS */
-
-  .primary-button {
-    min-height: 40px;
-
-    margin:
-      18px
-      auto
-      0;
-
-    padding:
-      0
-      20px;
-
-    font-size: 8px;
-  }
-
-  /* TIMELINE — CENTERED */
 
   .timeline {
-    width: 100%;
-    max-width: 285px;
-
-    margin:
-      25px
-      auto
-      0;
+    max-width: 350px;
+    margin-top: 38px;
   }
 
   .timeline::before {
-    display: none;
+    left: 73px;
   }
 
   .timeline-item {
-    display: flex;
-
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    gap: 5px;
-
-    text-align: center;
+    grid-template-columns: 54px 17px 1fr;
+    gap: 12px;
   }
 
   .timeline-item + .timeline-item {
-    margin-top: 20px;
+    margin-top: 30px;
   }
 
   .timeline-item time {
-    font-size: 10px;
-    text-align: center;
+    font-size: 11px;
   }
 
   .timeline-marker {
-    width: 7px;
-    height: 7px;
-
-    margin:
-      2px
-      auto;
-  }
-
-  .timeline-content {
-    text-align: center;
+    width: 10px;
+    height: 10px;
+    border-width: 2px;
   }
 
   .timeline-content h3 {
-    font-size: 14px;
-    text-align: center;
+    font-size: 17px;
   }
 
   .timeline-content p {
-    max-width: 250px;
-
-    margin:
-      4px
-      auto
-      0;
-
-    font-size: 11px;
-    line-height: 1.5;
-
-    text-align: center;
+    font-size: 13px;
+    line-height: 1.58;
   }
 
-  /* DRESS CODE */
-
   .palette {
-    max-width: 280px;
-
-    justify-content: center;
-
-    gap: 6px;
-    margin:
-      24px
-      auto
-      0;
+    max-width: 340px;
   }
 
   .palette span {
-    width: clamp(34px, 9vw, 42px);
+    width: clamp(40px, 11vw, 50px);
   }
 
   .dresscode-note,
   p.dresscode-note {
-    max-width: 280px;
-
-    margin:
-      22px
-      auto
-      0;
-
-    padding:
-      12px
-      0;
-
-    font-size: 11px;
-    line-height: 1.6;
-
-    text-align: center;
+    max-width: 340px;
+    font-size: 13px;
   }
 
-  /* RECOMMENDATIONS — CENTERED */
-
   .recommendations-list {
-    max-width: 285px;
-
-    margin:
-      24px
-      auto
-      0;
+    max-width: 350px;
   }
 
   .recommendation-item {
-    display: flex;
-
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    gap: 5px;
-    padding:
-      14px
-      0;
-
-    text-align: center;
+    grid-template-columns: 36px 1fr;
+    gap: 13px;
   }
 
   .recommendation-index {
-    font-size: 9px;
+    font-size: 10px;
   }
 
   .recommendation-item h3 {
-    font-size: 14px;
-    text-align: center;
+    font-size: 17px;
   }
 
   .recommendation-item p {
-    max-width: 260px;
-
-    margin:
-      4px
-      auto
-      0;
-
-    font-size: 11px;
-    line-height: 1.55;
-
-    text-align: center;
+    font-size: 13px;
   }
-
-  /* RSVP */
 
   .rsvp-form {
-    max-width: 285px;
-
-    margin:
-      23px
-      auto
-      0;
-
-    text-align: center;
-  }
-
-  .form-group {
-    text-align: center;
+    max-width: 350px;
   }
 
   .form-group label,
   .attendance-fieldset legend {
-    margin-bottom: 6px;
-
-    font-size: 8px;
-    text-align: center;
-  }
-
-  .form-group input {
-    height: 42px;
-
-    font-size: 12px;
-    text-align: center;
-  }
-
-  .attendance-fieldset {
-    gap: 8px;
-    margin-top: 21px;
-  }
-
-  .radio-option {
-    min-height: 37px;
-
-    gap: 5px;
-  }
-
-  .radio-control {
-    width: 13px;
-    height: 13px;
-  }
-
-  .radio-option > span:last-child {
     font-size: 9px;
   }
 
-  .submit-button {
-    width: 100%;
-
-    margin:
-      22px
-      auto
-      0;
+  .form-group input {
+    height: 47px;
+    font-size: 14px;
   }
 
-  .footer-signature {
-    margin-top: 25px;
+  .radio-option > span:last-child {
+    font-size: 11px;
+  }
 
-    text-align: center;
+  .submit-button {
+    width: auto;
+    min-width: 160px;
+    min-height: 42px;
+    font-size: 9px;
   }
 
   .footer-signature strong {
-    font-size: clamp(28px, 8vw, 37px);
+    font-size: clamp(30px, 8.5vw, 38px);
+  }
+
+  .music-toggle {
+    right: 12px;
+    bottom: 12px;
+
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+  }
+
+  .music-icon {
+    font-size: 18px;
   }
 }
-
-/* SMALL MOBILE */
 
 @media (max-width: 390px) {
-
-  .wedding-section {
-    padding:
-      40px
-      20px;
-  }
-
-  .section-inner,
-  .home-inner,
-  .invitation-inner,
-  .countdown-inner,
-  .ceremony-inner,
-  .rsvp-inner {
-    max-width: 300px;
-  }
-
-  .couple-image-wrap {
-    width: min(66vw, 260px);
-  }
-
-  .couple-image {
-    max-height: 34svh;
-  }
-
-  .couple-names {
-    max-width: 295px;
-
-    gap: 3px 6px;
-    margin-top: 22px;
-
-    font-size: clamp(26px, 8.5vw, 35px);
-  }
-
   .section-title {
-    font-size: clamp(19px, 5.8vw, 24px);
+    font-size: clamp(23px, 6.9vw, 29px);
+  }
+
+  .location-content h3 {
+    font-size: clamp(18px, 5.4vw, 22px);
+  }
+
+  .timeline {
+    max-width: 325px;
+  }
+
+  .timeline::before {
+    left: 68px;
+  }
+
+  .timeline-item {
+    grid-template-columns: 50px 16px 1fr;
+    gap: 10px;
   }
 }
 
-/* VERY SMALL MOBILE */
-
 @media (max-width: 350px) {
-
-  .wedding-section {
-    padding:
-      36px
-      17px;
-  }
-
-  .couple-image-wrap {
-    width: min(63vw, 225px);
-  }
-
-  .couple-image {
-    max-height: 31svh;
+  .section-title {
+    font-size: 22px;
   }
 
   .couple-names {
-    margin-top: 20px;
+    font-size: 30px;
+  }
 
-    font-size: 25px;
+  .location-content h3 {
+    font-size: 17px;
+  }
+
+  .timeline::before {
+    left: 62px;
+  }
+
+  .timeline-item {
+    grid-template-columns: 46px 15px 1fr;
+    gap: 9px;
+  }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+.scroll-cue {
+  color: var(--sage-deep);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-shadow: 0 1px 2px rgba(255, 248, 232, 0.55);
+}
+
+.scroll-cue span:first-child {
+  opacity: 1;
+}
+
+.scroll-line {
+  background: linear-gradient(
+    180deg,
+    var(--rose),
+    var(--sage-deep),
+    transparent
+  );
+}
+@media (max-width: 640px) {
+  .scroll-cue {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+  }
+}
+.countdown-date,
+.section-description,
+.location-time,
+.hero-date {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.signature {
+  font-size: clamp(26px, 4vw, 38px);
+}
+@media (max-width: 640px) {
+  .signature {
+    font-size: clamp(24px, 7vw, 31px);
+  }
+}
+
+
+/* =========================================================
+   FINAL DELIVERY POLISH
+========================================================= */
+
+.section-title,
+.location-content h3 {
+  white-space: nowrap;
+}
+
+.recommendations-title {
+  font-size: clamp(28px, 4vw, 44px);
+}
+
+.couple-names {
+  margin-top: clamp(38px, 5vw, 68px);
+}
+
+.signature {
+  font-size: clamp(24px, 3.5vw, 34px);
+}
+
+.countdown-number {
+  font-family: Didot, "Bodoni MT", "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -.055em;
+  text-rendering: geometricPrecision;
+}
+
+.music-toggle {
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  padding: 0;
+  border-radius: 50%;
+  transition: none;
+}
+
+.music-toggle:hover,
+.music-toggle:focus,
+.music-toggle:active {
+  transform: none;
+  background: rgba(247, 241, 233, .84);
+  color: var(--sage-deep);
+}
+
+.music-text {
+  display: none;
+}
+
+.music-icon {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  font-size: 19px;
+}
+
+.music-toggle.is-playing .music-icon {
+  animation: musicNotePulse 1.8s ease-in-out infinite;
+}
+
+@keyframes musicNotePulse {
+  0%, 100% { opacity: .7; transform: scale(.95); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+.stagger-item {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity .75s var(--ease),
+    transform .75s var(--ease);
+}
+
+.is-visible .stagger-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.is-visible .stagger-item:nth-child(1) { transition-delay: .08s; }
+.is-visible .stagger-item:nth-child(2) { transition-delay: .18s; }
+.is-visible .stagger-item:nth-child(3) { transition-delay: .28s; }
+.is-visible .stagger-item:nth-child(4) { transition-delay: .38s; }
+
+.palette-swatch {
+  opacity: 0;
+  transform: translateY(16px) scale(.9);
+  transition:
+    opacity .65s var(--ease),
+    transform .65s var(--ease);
+}
+
+.is-visible .palette-swatch {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.is-visible .palette-swatch:nth-child(1) { transition-delay: .06s; }
+.is-visible .palette-swatch:nth-child(2) { transition-delay: .12s; }
+.is-visible .palette-swatch:nth-child(3) { transition-delay: .18s; }
+.is-visible .palette-swatch:nth-child(4) { transition-delay: .24s; }
+.is-visible .palette-swatch:nth-child(5) { transition-delay: .30s; }
+.is-visible .palette-swatch:nth-child(6) { transition-delay: .36s; }
+
+@media (max-width: 640px) {
+  .recommendations-title {
+    font-size: clamp(21px, 5.8vw, 27px);
+  }
+
+  .couple-names {
+    margin-top: 40px;
+  }
+
+  .signature {
+    font-size: clamp(22px, 6vw, 28px);
+  }
+
+  .section-title,
+  .location-content h3 {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 390px) {
+  .recommendations-title {
+    font-size: clamp(19px, 5.2vw, 23px);
   }
 }
